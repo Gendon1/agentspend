@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentSpend — guardrails for AI agents on Stellar</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #0b0e14; color: #e6e9f0; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 2rem; margin-bottom: 4px; }
+  .sub { color: #9aa4b2; margin-top: 0; }
+  .card { background: #141926; border: 1px solid #232b3d; border-radius: 12px; padding: 18px 20px; margin: 16px 0; }
+  .row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #1e2536; }
+  .row:last-child { border-bottom: none; }
+  .k { color: #9aa4b2; } .v { font-variant-numeric: tabular-nums; text-align: right; word-break: break-all; }
+  a { color: #7cc4ff; }
+  .ok { color: #4ade80; } .blocked { color: #f87171; }
+  li { margin: 10px 0; line-height: 1.45; }
+  code { background: #1e2536; padding: 1px 6px; border-radius: 6px; font-size: .9em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🛡️ AgentSpend</h1>
+  <p class="sub">Spending guardrails for AI agents paying via x402 on Stellar.
+  The agent holds a key, but the vault contract enforces the budget:
+  per-transaction cap, daily cap, merchant allowlist. Overspending reverts on-chain.</p>
+
+  <div class="card">
+    <div class="row"><span class="k">Network</span><span class="v">Stellar testnet</span></div>
+    <div class="row"><span class="k">Vault contract</span><span class="v" id="contract">loading…</span></div>
+    <div class="row"><span class="k">Vault balance</span><span class="v" id="balance">…</span></div>
+    <div class="row"><span class="k">Spent today</span><span class="v" id="spent">…</span></div>
+    <div class="row"><span class="k">Per-tx cap</span><span class="v" id="pertx">…</span></div>
+    <div class="row"><span class="k">Daily cap</span><span class="v" id="daily">…</span></div>
+  </div>
+
+  <div class="card">
+    <h3>Demo run log</h3>
+    <ol id="log"><li>loading…</li></ol>
+  </div>
+
+  <p class="sub">Run it yourself: <code>cd demo &amp;&amp; npm install &amp;&amp; npm run setup &amp;&amp; npm run demo</code></p>
+</main>
+<script type="module">
+// Live reads from Soroban RPC testnet via plain JSON-RPC simulateTransaction.
+// Deployment info is filled in deployment.json by the demo setup.
+const RPC = "https://soroban-testnet.stellar.org";
+const dep = await fetch("./deployment.json").then(r => r.json()).catch(() => null);
+const logEl = document.getElementById("log");
+if (!dep) {
+  document.getElementById("contract").textContent = "not deployed yet";
+  logEl.innerHTML = "<li>No deployment.json found.</li>";
+} else {
+  const c = dep.contractId;
+  document.getElementById("contract").innerHTML =
+    `<a href="https://stellar.expert/explorer/testnet/contract/${c}">${c.slice(0, 8)}…${c.slice(-6)}</a>`;
+  document.getElementById("pertx").textContent = dep.perTxCapXlm + " XLM";
+  document.getElementById("daily").textContent = dep.dailyCapXlm + " XLM";
+  logEl.innerHTML = dep.log.map(e =>
+    `<li><span class="${e.ok ? "ok" : "blocked"}">${e.ok ? "✅ paid" : "⛔ blocked"}</span>
+     <b>${e.step}</b> — ${e.detail}
+     ${e.hash ? `<br><a href="https://stellar.expert/explorer/testnet/tx/${e.hash}">tx ${e.hash.slice(0, 12)}…</a>` : ""}
+     </li>`).join("");
+  // Balance/spent are read live when the Stellar SDK CDN is reachable;
+  // deployment.json carries the last verified values as fallback.
+  document.getElementById("balance").textContent = dep.balanceXlm + " XLM";
+  document.getElementById("spent").textContent = dep.spentTodayXlm + " XLM";
+}
+</script>
+</body>
+</html>

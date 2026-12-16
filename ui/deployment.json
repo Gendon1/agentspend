@@ -1,0 +1,58 @@
+{
+  "contractId": "CBTWBDOZCLIKL4AQOZQGTZZCVR34THPQXYWEVRIXZB6OOLCMUK2O5TWV",
+  "deployTx": "a63aa161c4dad6bc85eb63f9837522915bc4055456698b088dbd44d9f0ddc1cd",
+  "initTx": "b9b8a2d3260583a0544ff6d68f9614c7d3cae1f96fd12f6332117f60ab88e192",
+  "depositTx": "a7759b06838e13c62ef51e3d82e34e43b66e0f5fb548cadf9000d78b3e8ee2f6",
+  "allowlistTx": "0c62f41fc4e4455d254851031d74ba85e96e09490c732d4ef4da95908ae9bbfc",
+  "perTxCapXlm": 1,
+  "dailyCapXlm": 2.5,
+  "owner": "GCEVT6DQLLWWBKHNS4RNBCZOHYOUHTYG3LS3NJ3FUNQ6VNIVGVHS4TEC",
+  "agent": "GDXSDQ6SXJDCE3MZU3MNAKOF444Y2JGFNOXN4ADCQBOO5JBBVSG6TO7B",
+  "merchant": "GD7OFOYDFJJTQH3II7PBD2BT6JEH3Y7FW6DPHL46HAX6UEBUVEJOZJX2",
+  "balanceXlm": 97.5,
+  "spentTodayXlm": 2.5,
+  "log": [
+    {
+      "step": "Agent buys weather data (0.5 XLM)",
+      "ok": true,
+      "detail": "paid 0.5 XLM",
+      "hash": "615666bfa0c13652b6f22e9bfd5681ec70fb9b769f1f1afe8c4cde3e10e31345",
+      "at": "2026-12-16T18:23:44.419Z"
+    },
+    {
+      "step": "Agent tries 5 XLM payment (cap 1 XLM)",
+      "ok": false,
+      "detail": "blocked by vault: PerTxCapExceeded",
+      "hash": null,
+      "at": "2026-12-16T18:23:44.790Z"
+    },
+    {
+      "step": "Agent pays non-allowlisted merchant",
+      "ok": false,
+      "detail": "blocked by vault: MerchantNotAllowed",
+      "hash": null,
+      "at": "2026-12-16T18:23:45.043Z"
+    },
+    {
+      "step": "Agent buys bulk data (1 XLM)",
+      "ok": true,
+      "detail": "paid 1.0 XLM",
+      "hash": "f611f742c86e6d6fd2e9529baa74a51a064de7301f2707af7e1fa78e8c816652",
+      "at": "2026-12-16T18:23:49.766Z"
+    },
+    {
+      "step": "Agent buys bulk data again (1 XLM)",
+      "ok": true,
+      "detail": "paid 1.0 XLM",
+      "hash": "51c1c68ca2020e55f72922ec862897e2174845b907b8de97c0f32550fad5c0d0",
+      "at": "2026-12-16T18:23:54.450Z"
+    },
+    {
+      "step": "Agent tries one more (daily cap 2.5 XLM)",
+      "ok": false,
+      "detail": "blocked by vault: DailyCapExceeded",
+      "hash": null,
+      "at": "2026-12-16T18:23:54.660Z"
+    }
+  ]
+}
